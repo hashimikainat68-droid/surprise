@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Valentine 💖</title>
+<style>
+  body {
+    margin:0;
+    background: pink;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    text-align: center;
+  }
+  h1 {
+    color: red;
+    font-size: 50px;
+    margin-top: 50px;
+  }
+  #secretMsg {
+    font-size: 20px;
+    margin: 30px auto;
+    width: 80%;
+    color: white;
+    text-align: left;
+  }
+  #heart {
+    font-size: 80px;
+    animation: pulse 1s infinite;
+    display: block;
+  }
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+  }
+  .floatingHeart {
+    position: absolute;
+    font-size: 30px;
+    animation: floatUp linear;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(100vh); opacity:1; }
+    100% { transform: translateY(-50px); opacity:0; }
+  }
+  button {
+    font-size: 18px;
+    padding: 10px 20px;
+    margin-top: 20px;
+    background-color: red;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Hello Imran! 🌹</h1>
+<div id="heart">❤️</div>
+<button onclick="revealMessage()">Reveal Secret Message 💌</button>
+<div id="secretMsg"></div>
+
+<audio id="music" loop>
+  <source src="Tum Hi Ho.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const secretMessage = `HELLO LOVE! How are you? Today is Valentine's Day and I just want to tell you how much I love you! You are the best gift from Allah and I want to have every first time with you, only with you! You make me feel like crazy and sometimes I just don't know how to make you understand my feelings but there are no enough words to express what I feel for you! You know every time I tell you that this love is scary because it's really strong! Even my friends know how much I'm losing my mind in this love and I hope you too! So you are my everything, even if we fight just please lover don't break my heart I can't support it and you know it! Because I care about you and when you hurt me or you are mad at me I can't accept it! I love you forever and ever and ever! Kiss and kiss ❤️`;
+
+function revealMessage() {
+  const msgDiv = document.getElementById("secretMsg");
+  msgDiv.textContent = "";
+  let i = 0;
+
+  function addLetter() {
+    if(i < secretMessage.length) {
+      msgDiv.textContent += secretMessage[i];
+      i++;
+      setTimeout(addLetter, 30);
+    } else {
+      createFloatingHearts();
+    }
+  }
+  addLetter();
+  document.getElementById("music").play();
+}
+
+function createFloatingHearts() {
+  for(let j=0;j<30;j++){
+    let heart = document.createElement("div");
+    heart.textContent = "❤️";
+    heart.className = "floatingHeart";
+    heart.style.left = Math.random()*90 + "vw";
+    heart.style.fontSize = (20+Math.random()*30)+"px";
+    heart.style.animationDuration = (3+Math.random()*5)+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),7000);
+  }
+}
+</script>
+
+</body>
+</html>
